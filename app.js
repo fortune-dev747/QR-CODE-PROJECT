@@ -1,3 +1,17 @@
+// Modal Popup for QR CODE GENERATOR App
+const popup = document.getElementById("myModal");
+
+window.addEventListener('load', showPopup);
+
+function showPopup() {
+    popup.style.display = "block";
+}
+
+function closePopup() {
+    popup.style.display = "none";
+}
+
+// DOM elements
 const dataInput = document.getElementById('data-input');
 const charCount = document.getElementById('char-count');
 const sizeRange = document.getElementById('size-range');
