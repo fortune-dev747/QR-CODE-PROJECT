@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nexus  QR Code Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <div class="topbar__mark">
+      <span class="topbar__bracket">[</span>NEXUS<span class="topbar__bracket">]</span>
+    </div>
+    <div class="topbar__meta">QR PROJECT</div>
+  </header>
+
+  <main class="stage">
+
+    <section class="intro">
+      <p class="eyebrow">INPUT</p>
+      <h1>Turn your URLs into<br> scannable code.</h1>
+      <p class="intro__sub">Paste a link to travel from screen to camera.</p>
+    </section>
+
+    <section class="panel">
+
+      <div class="field">
+        <label for="data-input">Data</label>
+        <textarea id="data-input" rows="3" placeholder="https://your-link.com -- Your link here" spellcheck="false"></textarea>
+        <div class="field__count"><span id="char-count">0</span> characters</div>
+      </div>
+
+      <div class="controls">
+
+        <div class="control">
+          <label for="size-range">Size</label>
+          <div class="control__row">
+            <input type="range" id="size-range" min="120" max="480" step="20" value="260" />
+            <span class="control__value" id="size-value">260px</span>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="ec-level">Error correction</label>
+          <select id="ec-level">
+            <option value="L">L — Low (7%)</option>
+            <option value="M" selected>M — Medium (15%)</option>
+            <option value="Q">Q — Quartile (25%)</option>
+            <option value="H">H — High (30%)</option>
+          </select>
+        </div>
+
+        <div class="control control--split">
+          <div>
+            <label for="fg-color">Mark</label>
+            <div class="swatch-row">
+              <input type="color" id="fg-color" value="#151312" />
+              <span id="fg-hex" class="swatch-hex">#151312</span>
+            </div>
+          </div>
+          <div>
+            <label for="bg-color">Field</label>
+            <div class="swatch-row">
+              <input type="color" id="bg-color" value="#faf9f6" />
+              <span id="bg-hex" class="swatch-hex">#FAF9F6</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <button id="generate-btn" class="generate-btn">
+        <span>Generate</span>
+      </button>
+
+    </section>
+
+    <section class="output">
+      <p class="eyebrow">RESULT</p>
+
+      <div class="viewfinder" id="viewfinder">
+        <span class="corner corner--tl"></span>
+        <span class="corner corner--tr"></span>
+        <span class="corner corner--bl"></span>
+        <span class="corner corner--br"></span>
+        <div class="scanline" id="scanline"></div>
+
+        <div class="viewfinder__empty" id="empty-state">
+          <p>Awaiting input</p>
+        </div>
+
+        <canvas id="qr-canvas" class="qr-canvas" hidden></canvas>
+      </div>
+
+      <button id="download-btn" class="download-btn" disabled>
+        Download IMAGE
+      </button>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Fortune U. Emmanuel. All rights reserved</span>
+  </footer>
+
+  <script src="qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
