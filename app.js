@@ -27,19 +27,23 @@ const canvas = document.getElementById('qr-canvas');
 const emptyState = document.getElementById('empty-state');
 const scanline = document.getElementById('scanline');
 
+// Update character count display
 function updateCharCount() {
   charCount.textContent = dataInput.value.length;
 }
 
+// Update size label
 function updateSizeLabel() {
   sizeValue.textContent = `${sizeRange.value}px`;
 }
 
+// Update hex labels
 function updateHexLabels() {
   fgHex.textContent = fgColor.value.toUpperCase();
   bgHex.textContent = bgColor.value.toUpperCase();
 }
 
+// Play scanline animation
 function playScanline() {
   scanline.classList.remove('active');
   // force reflow so the animation restarts
@@ -47,6 +51,7 @@ function playScanline() {
   scanline.classList.add('active');
 }
 
+// Generate QR code
 async function generateQR() {
   const text = dataInput.value.trim();
   if (!text) {
@@ -78,6 +83,7 @@ async function generateQR() {
   }
 }
 
+// Download QR code as PNG
 function downloadQR() {
   const link = document.createElement('a');
   link.download = 'qr-code.png';
@@ -85,6 +91,7 @@ function downloadQR() {
   link.click();
 }
 
+// Event listeners 
 dataInput.addEventListener('input', updateCharCount);
 sizeRange.addEventListener('input', updateSizeLabel);
 fgColor.addEventListener('input', updateHexLabels);
@@ -92,11 +99,13 @@ bgColor.addEventListener('input', updateHexLabels);
 generateBtn.addEventListener('click', generateQR);
 downloadBtn.addEventListener('click', downloadQR);
 
+// Keyboard shortcuts
 dataInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
     generateQR();
   }
 });
+
 
 updateCharCount();
 updateSizeLabel();

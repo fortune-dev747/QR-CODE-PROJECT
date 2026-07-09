@@ -264,7 +264,7 @@ input[type="color"] {
 .generate-btn {
   width: 100%;
   background: var(--tone1);
-  color: var(--paper);
+  color: var(--paper-raised);
   border: none;
   border-radius: var(--radius);
   padding: 14px;
