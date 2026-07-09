@@ -346,8 +346,8 @@ input[type="color"] {
 
 .download-btn {
   background: none;
-  border: 1px solid var(--tone1);
-  color: var(--tone1);
+  border: 1px solid var(--paper-raised);
+  color: var(--paper-raised);
   padding: 12px 28px;
   font-family: var(--mono);
   font-size: 12px;
@@ -360,7 +360,7 @@ input[type="color"] {
 
 .download-btn:not(:disabled):hover {
   background: var(--tone1);
-  color: var(--paper);
+  color: var(--paper-raised);
 }
 
 .download-btn:disabled {
